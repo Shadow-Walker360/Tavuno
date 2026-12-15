@@ -1,0 +1,38 @@
+# Dependancies
+node_modules/
+.pnpm-store/
+
+#Build Outputs
+dist/
+build/
+.next/
+out/
+.turbo/
+
+#Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+#Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+#Testing
+coverage/
+
+#Operating systems
+.DS_Store
+Thumbs.db
+desktop.ini
+
+#Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+#Temporary files
+#.tmp
+#.temp
