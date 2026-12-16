@@ -36,3 +36,7 @@ desktop.ini
 #Temporary files
 #.tmp
 #.temp
+
+#Playwright
+/playwright-report/
+/test-rresults/
