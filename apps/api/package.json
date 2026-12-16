@@ -18,6 +18,7 @@
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@nestjs/cli": "^12.0.15"
+    "@nestjs/cli": "^12.0.15",
+    "@types/node": "^26.6.12"
   }
 }
