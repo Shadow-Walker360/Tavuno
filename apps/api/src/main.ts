@@ -1,20 +1,21 @@
+import { ConfigService } from "@nestjs/config";
 import { NestFactory } from "@nestjs/core";
 import { AppModule } from "./app.module";
 
-async function bootstrap() {
+async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
 
-  //Version  all API endpoints consisitenly.
+  const configService = app.get(ConfigService);
+  const port = configService.get<number>("port", 3001);
+
   app.setGlobalPrefix("api/v1");
-
-  //Allow gracefull application shutdown.
   app.enableShutdownHooks();
-
-  const port = process.env.PORT ?? 3001;
 
   await app.listen(port);
 
-  console.log(`Tavuno API running at htt://localhost:${port}/api/v1`);
+  console.log(
+    `${configService.get<string>("appName")} running at http://localhost:${port}/api/v1`,
+  );
 }
 
-bootstrap();
+void bootstrap();

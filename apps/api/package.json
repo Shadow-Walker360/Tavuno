@@ -12,8 +12,10 @@
   },
   "dependencies": {
     "@nestjs/common": "^12.7.0",
+    "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.7.0",
     "@nestjs/platform-express": "^12.7.0",
+    "joi": "^18.3.2",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2"
   },
