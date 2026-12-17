@@ -1,8 +1,9 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
-import { HealthModule } from "./health/health.module";
-import configuration from "./config/configuration";
-import { validationSchema } from "./config/validation.schema";
+import { HealthModule } from "./health/health.module.js";
+import configuration from "./config/configuration.js";
+import { validationSchema } from "./config/validation.schema.js";
+import { DatabaseModule } from "./database/database.module.js";
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { validationSchema } from "./config/validation.schema";
       validationSchema,
       envFilePath: ".env",
     }),
+    DatabaseModule,
     HealthModule,
   ],
 })
