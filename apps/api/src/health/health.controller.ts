@@ -1,5 +1,5 @@
 import { Controller, Get } from "@nestjs/common";
-import { HealthService } from "./health.service";
+import { HealthService } from "./health.service.js";
 
 @Controller("health")
 export class HealthController {
@@ -8,5 +8,10 @@ export class HealthController {
   @Get()
   checkHealth() {
     return this.healthService.getHealth();
+  }
+
+  @Get("ready")
+  checkReadiness() {
+    return this.healthService.getReadiness();
   }
 }
