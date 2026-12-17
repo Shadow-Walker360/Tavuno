@@ -40,3 +40,14 @@ desktop.ini
 #Playwright
 /playwright-report/
 /test-results/
+# Typescript incremental build cache
+#.tsbuildinfo
+
+# Local AI development tooling
+apps/api/.agents/
+apps/api/.claude/
+apps/api/.windsurf/
+apps/api/skills-lock.json
+
+# TypeScript incremental build cache
+*.tsbuildinfo
