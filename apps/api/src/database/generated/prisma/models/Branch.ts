@@ -30,9 +30,9 @@ export type BranchMinAggregateOutputType = {
   name: string | null
   code: string | null
   address: string | null
-  isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
+  isActive: boolean | null
 }
 
 export type BranchMaxAggregateOutputType = {
@@ -41,9 +41,9 @@ export type BranchMaxAggregateOutputType = {
   name: string | null
   code: string | null
   address: string | null
-  isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
+  isActive: boolean | null
 }
 
 export type BranchCountAggregateOutputType = {
@@ -52,9 +52,9 @@ export type BranchCountAggregateOutputType = {
   name: number
   code: number
   address: number
-  isActive: number
   createdAt: number
   updatedAt: number
+  isActive: number
   _all: number
 }
 
@@ -65,9 +65,9 @@ export type BranchMinAggregateInputType = {
   name?: true
   code?: true
   address?: true
-  isActive?: true
   createdAt?: true
   updatedAt?: true
+  isActive?: true
 }
 
 export type BranchMaxAggregateInputType = {
@@ -76,9 +76,9 @@ export type BranchMaxAggregateInputType = {
   name?: true
   code?: true
   address?: true
-  isActive?: true
   createdAt?: true
   updatedAt?: true
+  isActive?: true
 }
 
 export type BranchCountAggregateInputType = {
@@ -87,9 +87,9 @@ export type BranchCountAggregateInputType = {
   name?: true
   code?: true
   address?: true
-  isActive?: true
   createdAt?: true
   updatedAt?: true
+  isActive?: true
   _all?: true
 }
 
@@ -171,9 +171,9 @@ export type BranchGroupByOutputType = {
   name: string
   code: string
   address: string | null
-  isActive: boolean
   createdAt: Date
   updatedAt: Date
+  isActive: boolean
   _count: BranchCountAggregateOutputType | null
   _min: BranchMinAggregateOutputType | null
   _max: BranchMaxAggregateOutputType | null
@@ -203,9 +203,9 @@ export type BranchWhereInput = {
   name?: Prisma.StringFilter<"Branch"> | string
   code?: Prisma.StringFilter<"Branch"> | string
   address?: Prisma.StringNullableFilter<"Branch"> | string | null
-  isActive?: Prisma.BoolFilter<"Branch"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
+  isActive?: Prisma.BoolFilter<"Branch"> | boolean
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
 }
 
@@ -215,9 +215,9 @@ export type BranchOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
-  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
 }
 
@@ -231,9 +231,9 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Branch"> | string
   code?: Prisma.StringFilter<"Branch"> | string
   address?: Prisma.StringNullableFilter<"Branch"> | string | null
-  isActive?: Prisma.BoolFilter<"Branch"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
+  isActive?: Prisma.BoolFilter<"Branch"> | boolean
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
 }, "id" | "tenantId_code">
 
@@ -243,9 +243,9 @@ export type BranchOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
-  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   _count?: Prisma.BranchCountOrderByAggregateInput
   _max?: Prisma.BranchMaxOrderByAggregateInput
   _min?: Prisma.BranchMinOrderByAggregateInput
@@ -260,9 +260,9 @@ export type BranchScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Branch"> | string
   code?: Prisma.StringWithAggregatesFilter<"Branch"> | string
   address?: Prisma.StringNullableWithAggregatesFilter<"Branch"> | string | null
-  isActive?: Prisma.BoolWithAggregatesFilter<"Branch"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Branch"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Branch"> | Date | string
+  isActive?: Prisma.BoolWithAggregatesFilter<"Branch"> | boolean
 }
 
 export type BranchCreateInput = {
@@ -270,9 +270,9 @@ export type BranchCreateInput = {
   name: string
   code: string
   address?: string | null
-  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  isActive?: boolean
   tenant: Prisma.TenantCreateNestedOneWithoutBranchesInput
 }
 
@@ -282,9 +282,9 @@ export type BranchUncheckedCreateInput = {
   name: string
   code: string
   address?: string | null
-  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  isActive?: boolean
 }
 
 export type BranchUpdateInput = {
@@ -292,9 +292,9 @@ export type BranchUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tenant?: Prisma.TenantUpdateOneRequiredWithoutBranchesNestedInput
 }
 
@@ -304,9 +304,9 @@ export type BranchUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type BranchCreateManyInput = {
@@ -315,9 +315,9 @@ export type BranchCreateManyInput = {
   name: string
   code: string
   address?: string | null
-  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  isActive?: boolean
 }
 
 export type BranchUpdateManyMutationInput = {
@@ -325,9 +325,9 @@ export type BranchUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type BranchUncheckedUpdateManyInput = {
@@ -336,9 +336,9 @@ export type BranchUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type BranchListRelationFilter = {
@@ -362,9 +362,9 @@ export type BranchCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   address?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
 }
 
 export type BranchMaxOrderByAggregateInput = {
@@ -373,9 +373,9 @@ export type BranchMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   address?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
 }
 
 export type BranchMinOrderByAggregateInput = {
@@ -384,9 +384,9 @@ export type BranchMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   address?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
 }
 
 export type BranchCreateNestedManyWithoutTenantInput = {
@@ -440,9 +440,9 @@ export type BranchCreateWithoutTenantInput = {
   name: string
   code: string
   address?: string | null
-  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  isActive?: boolean
 }
 
 export type BranchUncheckedCreateWithoutTenantInput = {
@@ -450,9 +450,9 @@ export type BranchUncheckedCreateWithoutTenantInput = {
   name: string
   code: string
   address?: string | null
-  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  isActive?: boolean
 }
 
 export type BranchCreateOrConnectWithoutTenantInput = {
@@ -490,9 +490,9 @@ export type BranchScalarWhereInput = {
   name?: Prisma.StringFilter<"Branch"> | string
   code?: Prisma.StringFilter<"Branch"> | string
   address?: Prisma.StringNullableFilter<"Branch"> | string | null
-  isActive?: Prisma.BoolFilter<"Branch"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
+  isActive?: Prisma.BoolFilter<"Branch"> | boolean
 }
 
 export type BranchCreateManyTenantInput = {
@@ -500,9 +500,9 @@ export type BranchCreateManyTenantInput = {
   name: string
   code: string
   address?: string | null
-  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  isActive?: boolean
 }
 
 export type BranchUpdateWithoutTenantInput = {
@@ -510,9 +510,9 @@ export type BranchUpdateWithoutTenantInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type BranchUncheckedUpdateWithoutTenantInput = {
@@ -520,9 +520,9 @@ export type BranchUncheckedUpdateWithoutTenantInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type BranchUncheckedUpdateManyWithoutTenantInput = {
@@ -530,9 +530,9 @@ export type BranchUncheckedUpdateManyWithoutTenantInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -543,9 +543,9 @@ export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name?: boolean
   code?: boolean
   address?: boolean
-  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  isActive?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["branch"]>
 
@@ -555,9 +555,9 @@ export type BranchSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   name?: boolean
   code?: boolean
   address?: boolean
-  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  isActive?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["branch"]>
 
@@ -567,9 +567,9 @@ export type BranchSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   name?: boolean
   code?: boolean
   address?: boolean
-  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  isActive?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["branch"]>
 
@@ -579,12 +579,12 @@ export type BranchSelectScalar = {
   name?: boolean
   code?: boolean
   address?: boolean
-  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  isActive?: boolean
 }
 
-export type BranchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "name" | "code" | "address" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["branch"]>
+export type BranchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "name" | "code" | "address" | "createdAt" | "updatedAt" | "isActive", ExtArgs["result"]["branch"]>
 export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
 }
@@ -606,9 +606,9 @@ export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     name: string
     code: string
     address: string | null
-    isActive: boolean
     createdAt: Date
     updatedAt: Date
+    isActive: boolean
   }, ExtArgs["result"]["branch"]>
   composites: {}
 }
@@ -1038,9 +1038,9 @@ export interface BranchFieldRefs {
   readonly name: Prisma.FieldRef<"Branch", 'String'>
   readonly code: Prisma.FieldRef<"Branch", 'String'>
   readonly address: Prisma.FieldRef<"Branch", 'String'>
-  readonly isActive: Prisma.FieldRef<"Branch", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Branch", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Branch", 'DateTime'>
+  readonly isActive: Prisma.FieldRef<"Branch", 'Boolean'>
 }
     
 
