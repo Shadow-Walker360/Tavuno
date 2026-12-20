@@ -1,0 +1,402 @@
+.page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  background: var(--color-vanilla);
+}
+
+.brandPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 64px clamp(32px, 7vw, 100px);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(79, 138, 84, 0.25), transparent 35%),
+    var(--color-coal);
+  color: var(--color-vanilla);
+}
+
+.brandContent {
+  width: 100%;
+  max-width: 540px;
+  margin: auto;
+}
+
+.brandWordmark {
+  margin: 0 0 100px;
+  color: var(--color-vanilla);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.brandMessage {
+  margin-bottom: 48px;
+}
+
+.eyebrow,
+.formEyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.eyebrow {
+  margin-bottom: 20px;
+  color: var(--color-lemon);
+}
+
+.brandMessage h2 {
+  max-width: 500px;
+  margin: 0;
+  font-size: clamp(38px, 4.5vw, 58px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.brandDescription {
+  max-width: 420px;
+  margin-top: 24px;
+  color: #c1cbc4;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.dashboardCard {
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.dashboardTopbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+}
+
+.dashboardIndicator {
+  color: var(--color-lemon);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.dashboardLabel {
+  margin: 20px 0 6px;
+  color: #c1cbc4;
+  font-size: 12px;
+}
+
+.dashboardMetric {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.dashboardBars {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  height: 65px;
+  margin-top: 20px;
+}
+
+.dashboardBars span {
+  flex: 1;
+  height: 45%;
+  border-radius: 4px 4px 0 0;
+  background: var(--color-grass);
+}
+
+.dashboardBars span:nth-child(2),
+.dashboardBars span:nth-child(6) {
+  height: 70%;
+}
+
+.dashboardBars span:nth-child(3),
+.dashboardBars span:nth-child(5) {
+  height: 55%;
+}
+
+.dashboardBars span:nth-child(4) {
+  height: 100%;
+  background: var(--color-lemon);
+}
+
+.dashboardBars span:nth-child(7) {
+  height: 85%;
+}
+
+.dashboardFootnote {
+  margin-top: 18px;
+  color: #c1cbc4;
+  font-size: 11px;
+}
+
+.brandFooter {
+  margin: 48px 0 0;
+  color: #aab6ad;
+  font-size: 12px;
+}
+
+.mainPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 32px 32px;
+}
+
+.formContainer {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+}
+
+.formEyebrow {
+  margin-bottom: 18px;
+  color: var(--color-emerald);
+}
+
+.formTitle {
+  margin: 0;
+  color: var(--color-coal);
+  font-size: 38px;
+  font-weight: 750;
+  letter-spacing: -1.5px;
+}
+
+.formDescription {
+  margin: 12px 0 36px;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.fieldLabel {
+  color: var(--color-coal);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.inputWrap {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: var(--color-coal);
+  font-size: 14px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.input::placeholder {
+  color: #9aa39c;
+}
+
+.input:focus {
+  border-color: var(--color-emerald);
+  box-shadow: 0 0 0 3px rgba(23, 107, 86, 0.12);
+}
+
+.inputWrap .input {
+  padding-right: 76px;
+}
+
+.passwordToggle {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--color-emerald);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.formOptions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rememberLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.rememberLabel input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--color-emerald);
+}
+
+.forgotButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-emerald);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-emerald);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.submitButton:hover {
+  background: #125844;
+}
+
+.submitButton:active {
+  transform: translateY(1px);
+}
+
+.formStatus {
+  min-height: 20px;
+  margin: 0;
+  color: var(--color-emerald);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.supportText {
+  margin-top: 28px;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.footer {
+  margin-top: 48px;
+  color: var(--color-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.passwordToggle:focus-visible,
+.forgotButton:focus-visible,
+.submitButton:focus-visible {
+  outline: 3px solid var(--color-lemon);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  .brandPanel {
+    padding: 48px 32px;
+  }
+
+  .brandWordmark {
+    margin-bottom: 72px;
+  }
+}
+
+@media (max-width: 680px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .brandPanel {
+    min-height: 100vh;
+    padding: 32px 26px;
+  }
+
+  .brandWordmark {
+    margin-bottom: 48px;
+  }
+
+  .brandMessage {
+    margin-bottom: 28px;
+  }
+
+  .brandMessage h2 {
+    font-size: 38px;
+  }
+
+  .dashboardCard {
+    display: none;
+  }
+
+  .brandFooter {
+    margin-top: 32px;
+  }
+
+  .mainPanel {
+    min-height: 580px;
+    padding: 56px 26px 28px;
+  }
+
+  .formTitle {
+    font-size: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input,
+  .submitButton {
+    transition: none;
+  }
+}
+
+.formError {
+  margin-top: 12px;
+  color: #a52a36;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.submitButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
