@@ -12,6 +12,11 @@ enum TenantStatus {
   SUSPENDED
 }
 
+enum BusinessStage {
+  OPERATING
+  PLANNING
+}
+
 enum MembershipRole {
   OWNER
   ADMIN
@@ -26,18 +31,35 @@ enum MembershipStatus {
   SUSPENDED
 }
 
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum IdentityDocumentType {
+  NATIONAL_ID
+  PASSPORT
+}
+
 model User {
-  id              String   @id @default(uuid()) @db.Uuid
-  email           String   @unique
-  passwordHash    String
+  id              String    @id @default(uuid()) @db.Uuid
+  email           String    @unique
+  passwordHash    String?
   firstName       String
   lastName        String
-  isEmailVerified Boolean  @default(false)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  phoneNumber     String?
+  phoneVerifiedAt DateTime?
+  isEmailVerified Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
 
-  memberships Membership[]
-  sessions    Session[]
+  memberships                   Membership[]
+  sessions                      Session[]
+  authAccounts                  AuthAccount[]
+  personalIdentityVerifications PersonalIdentityVerification[]
+  passwordResetTokens           PasswordResetToken[]
+  emailVerificationTokens       EmailVerificationToken[]
 }
 
 model Session {
@@ -67,19 +89,61 @@ model Session {
   @@index([expiresAt])
 }
 
-model Tenant {
-  id           String       @id @default(uuid()) @db.Uuid
-  name         String
-  slug         String       @unique
-  status       TenantStatus @default(ACTIVE)
-  countryCode  String       @default("KE")
-  currencyCode String       @default("KES")
-  timezone     String       @default("Africa/Nairobi")
-  createdAt    DateTime     @default(now())
-  updatedAt    DateTime     @updatedAt
+model AuthAccount {
+  id              String   @id @default(uuid()) @db.Uuid
+  userId          String   @db.Uuid
+  provider        String
+  providerSubject String
+  providerEmail   String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 
-  memberships Membership[]
-  branches    Branch[]
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerSubject])
+  @@index([userId])
+}
+
+model Tenant {
+  id            String        @id @default(uuid()) @db.Uuid
+  name          String
+  slug          String        @unique
+  status        TenantStatus  @default(ACTIVE)
+  businessStage BusinessStage @default(PLANNING)
+  countryCode   String        @default("KE")
+  currencyCode  String        @default("KES")
+  timezone      String        @default("Africa/Nairobi")
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  memberships               Membership[]
+  branches                  Branch[]
+  categories                TenantBusinessCategory[]
+  registrationVerifications BusinessRegistrationVerification[]
+}
+
+model BusinessCategory {
+  id          String   @id @default(uuid()) @db.Uuid
+  code        String   @unique
+  name        String
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tenants TenantBusinessCategory[]
+}
+
+model TenantBusinessCategory {
+  tenantId   String   @db.Uuid
+  categoryId String   @db.Uuid
+  createdAt  DateTime @default(now())
+
+  tenant   Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  category BusinessCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@id([tenantId, categoryId])
+  @@index([categoryId])
 }
 
 model Membership {
@@ -107,10 +171,69 @@ model Branch {
   address   String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  isActive  Boolean  @default(true)
 
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Restrict)
-  isActive Boolean @default(true)
 
-  @@index([tenantId])
   @@unique([tenantId, code])
+  @@index([tenantId])
+}
+
+model PersonalIdentityVerification {
+  id                    String               @id @default(uuid()) @db.Uuid
+  userId                String               @db.Uuid
+  jurisdictionCode      String               @default("KE")
+  documentType          IdentityDocumentType
+  encryptedIdentifier   String
+  identifierFingerprint String
+  status                VerificationStatus   @default(PENDING)
+  submittedAt           DateTime             @default(now())
+  verifiedAt            DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@unique([jurisdictionCode, documentType, identifierFingerprint])
+  @@index([userId, status])
+}
+
+model BusinessRegistrationVerification {
+  id                    String             @id @default(uuid()) @db.Uuid
+  tenantId              String             @db.Uuid
+  jurisdictionCode      String             @default("KE")
+  encryptedIdentifier   String
+  identifierFingerprint String
+  status                VerificationStatus @default(PENDING)
+  submittedAt           DateTime           @default(now())
+  verifiedAt            DateTime?
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@unique([jurisdictionCode, identifierFingerprint])
+  @@index([tenantId, status])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model EmailVerificationToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
 }

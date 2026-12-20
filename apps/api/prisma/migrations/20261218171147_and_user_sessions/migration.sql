@@ -1,3 +1,15 @@
+/*
+  Warnings:
+
+  - You are about to drop the column `isActive` on the `Branch` table. All the data in the column will be lost.
+
+*/
+-- DropIndex
+DROP INDEX "Branch_tenantId_idx";
+
+-- AlterTable
+ALTER TABLE "Branch" DROP COLUMN "isActive";
+
 -- CreateTable
 CREATE TABLE "Session" (
     "id" UUID NOT NULL,

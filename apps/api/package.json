@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-    "scripts": {
+  "scripts": {
     "dev": "nest start --watch",
     "start:dev": "nest start --watch",
     "build": "prisma generate && nest build",
@@ -42,6 +42,7 @@
     "@types/pg": "^8.23.1",
     "eslint": "^9.39.5",
     "prisma": "^7.10.1",
+    "tsx": "^4.23.16",
     "typescript-eslint": "^8.76.0"
   }
 }
