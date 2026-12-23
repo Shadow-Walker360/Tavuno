@@ -4,9 +4,8 @@ import { AuthService } from "./auth.service.js";
 import { SessionModule } from "./sessions/session.module.js";
 
 @Module({
-    imports: [SessionModule],
-    controllers: [AuthController],
-    providers: [AuthService],
+  imports: [SessionModule],
+  controllers: [AuthController],
+  providers: [AuthService],
 })
-
 export class AuthModule {}
