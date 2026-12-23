@@ -15,7 +15,6 @@
     "typecheck": "tsc --noEmit",
     "test": "jest"
   },
-
   "dependencies": {
     "@nestjs/common": "^12.7.0",
     "@nestjs/config": "^12.1.1",
