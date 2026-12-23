@@ -1,4 +1,3 @@
-
 import {
   Body,
   Controller,
@@ -124,10 +123,7 @@ export class AuthController {
       await this.authService.logout(token);
     }
 
-    response.clearCookie(
-      SESSION_COOKIE_NAME,
-      this.getSessionCookieOptions(),
-    );
+    response.clearCookie(SESSION_COOKIE_NAME, this.getSessionCookieOptions());
 
     return {
       success: true,

@@ -1,5 +1,4 @@
 "use client";
-
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -34,9 +33,7 @@ export default function LoginForm() {
       router.refresh();
     } catch (error) {
       setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again.",
+        error instanceof Error ? error.message : "Unable to sign in. try again",
       );
     } finally {
       setIsSubmitting(false);
@@ -44,7 +41,9 @@ export default function LoginForm() {
   }
 
   function handlePasswordRecovery() {
-    setStatusMessage("Password recovery is not available yet.");
+    setStatusMessage(
+      "Password revovery is coming soon. please contact Tavuno support.",
+    );
     setErrorMessage("");
   }
 
@@ -56,23 +55,23 @@ export default function LoginForm() {
     >
       <div className={styles.fieldGroup}>
         <label className={styles.fieldLabel} htmlFor="email">
-          Work Email
+          Work email
         </label>
-
         <input
           className={styles.input}
           id="email"
           name="email"
           type="email"
-          placeholder="you@company.com"
+          placeholder="you@company.con"
           autoComplete="email"
+          maxLength={254}
           required
           disabled={isSubmitting}
         />
       </div>
 
       <div className={styles.fieldGroup}>
-        <label className={styles.fieldLabel} htmlFor="password">
+        <label className={styles.fieldLabel} htmlFor="Password">
           Password
         </label>
 
@@ -83,19 +82,22 @@ export default function LoginForm() {
             name="password"
             type={showPassword ? "text" : "password"}
             placeholder="Enter your password"
-            autoComplete="current-password"
+            autoComplete="current-pasword"
+            minLength={12}
+            maxLength={128}
             required
             disabled={isSubmitting}
           />
-
           <button
-            className={styles.passwordToggle}
             type="button"
             onClick={() => setShowPassword((current) => !current)}
-            aria-label={showPassword ? "Hide password" : "Show password"}
             aria-pressed={showPassword}
+            aria-label={showPassword ? "Hide password" : "Show password"}
             disabled={isSubmitting}
-          />
+            {...(styles.passwordToggle && { className: styles.passwordToggle })}
+          >
+            {showPassword ? "Hide" : "Show"}
+          </button>
         </div>
       </div>
 
@@ -116,16 +118,16 @@ export default function LoginForm() {
           onClick={handlePasswordRecovery}
           disabled={isSubmitting}
         >
-          Forgot password
+          Forgot Password?
         </button>
       </div>
 
       <button
-        className={styles.submitButton}
+        className={styles.submtiButton}
         type="submit"
         disabled={isSubmitting}
       >
-        {isSubmitting ? "Signing in..." : "Sign in"}
+        {isSubmitting ? "Signing...in" : "Sign in"}
       </button>
 
       {errorMessage && (
