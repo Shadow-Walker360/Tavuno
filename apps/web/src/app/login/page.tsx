@@ -14,14 +14,24 @@ export default function LoginPage() {
     <main className={styles.page}>
       <section className={styles.brandPanel} aria-label="About Tavuno">
         <div className={styles.flagBanner} aria-hidden="true">
-          <Image src="/images/kenya-flag-fabric.jpg" alt="" fill priority sizes="(max-width: 820px) 70vw, 42vw" className={styles.flagbannerImage}/>
+          <Image
+            src="/images/kenya-flag-fabric.jpg"
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 820px) 70vw, 42vw"
+            className={styles.flagbannerImage}
+          />
         </div>
         <div className={styles.brandContent}>
           <p className={styles.brandWordmark}>Tavuno</p>
           <div className={styles.brandMessage}>
             <p className={styles.eyebrow}>YOUR BUSINESS.ONE WORKSPACE</p>
             <h2>Run your business. Grow without limits</h2>
-            <p className={styles.brandDescription}>Bring your retail operations together and make every business decison with greater clarity</p>
+            <p className={styles.brandDescription}>
+              Bring your retail operations together and make every business
+              decison with greater clarity
+            </p>
           </div>
           <div className={styles.dashboardCard} aria-hidden="true">
             <div className={styles.dashboardTopbar}>
@@ -39,7 +49,9 @@ export default function LoginPage() {
               <span></span>
               <span></span>
             </div>
-            <div className={styles.dashboardFootnote}>Sales. Inventory. Operations</div>
+            <div className={styles.dashboardFootnote}>
+              Sales. Inventory. Operations
+            </div>
           </div>
         </div>
         <p className={styles.brandFooter}>
@@ -49,9 +61,13 @@ export default function LoginPage() {
       <section className={styles.mainPanel} aria-labelledby="login-title">
         <div className={styles.formContainer}>
           <p className={styles.formEyebrow}>ACCOUNT ACCES</p>
-          <h1 id="login-title" className={styles.formTitle}>Welcome back</h1>
-          <p className={styles.formDescription}>Sign in to continue to your Tavuno workspace</p>
-          <LoginForm/>
+          <h1 id="login-title" className={styles.formTitle}>
+            Welcome back
+          </h1>
+          <p className={styles.formDescription}>
+            Sign in to continue to your Tavuno workspace
+          </p>
+          <LoginForm />
           <p className={styles.supportText}>
             New to Tavuno?{" "}
             <Link href="/signup">Create your business account</Link>

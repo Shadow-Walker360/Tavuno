@@ -1,4 +1,3 @@
-
 /* =========================================================
    TAVUNO — PREMIUM SIGNUP EXPERIENCE
    Kenyan-inspired visual identity
@@ -39,11 +38,7 @@
   padding: clamp(36px, 5vw, 76px);
   color: #fff;
   background:
-    radial-gradient(
-      ellipse at 8% 92%,
-      rgba(8, 122, 80, 0.24),
-      transparent 38%
-    ),
+    radial-gradient(ellipse at 8% 92%, rgba(8, 122, 80, 0.24), transparent 38%),
     linear-gradient(145deg, #202622 0%, #141916 72%);
 }
 
@@ -443,7 +438,7 @@
   border-radius: inherit;
   background: linear-gradient(90deg, #087b50, #56a47a);
   box-shadow: 0 0 12px rgb(19 168 117 / 20%);
-  transition: width 400ms cubic-bezier(.22, 1, .36, 1);
+  transition: width 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* =========================================================
@@ -541,7 +536,7 @@
   display: grid;
   min-width: 0;
   gap: 14px;
-  animation: tavuno-step-enter 300ms cubic-bezier(.22, 1, .36, 1) both;
+  animation: tavuno-step-enter 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .stepContent[hidden] {

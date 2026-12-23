@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useMemo, useState } from "react";
@@ -8,12 +7,7 @@ import styles from "./signup.module.css";
 
 type Step = 1 | 2 | 3;
 
-type SignupMethod =
-  | "manual"
-  | "google"
-  | "ecitizen"
-  | "itax"
-  | "etims";
+type SignupMethod = "manual" | "google" | "ecitizen" | "itax" | "etims";
 
 type ProviderProfile = {
   firstName?: string;
@@ -81,8 +75,7 @@ const STEPS = [
   { number: "03", title: "Your Tavuno", subtitle: "Review and continue" },
 ];
 
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "";
 
 const API_ENDPOINTS = {
   signup: "/auth/signup",
@@ -174,8 +167,7 @@ async function postJson(endpoint: string, payload?: unknown) {
     }
 
     throw new Error(
-      data?.message ||
-        "We couldn't complete your request. Please try again.",
+      data?.message || "We couldn't complete your request. Please try again.",
     );
   }
 
@@ -183,8 +175,7 @@ async function postJson(endpoint: string, payload?: unknown) {
 }
 
 function getSignupError(err: unknown) {
-  const message =
-    err instanceof Error ? err.message : "BACKEND_UNAVAILABLE";
+  const message = err instanceof Error ? err.message : "BACKEND_UNAVAILABLE";
 
   if (message === "BACKEND_UNAVAILABLE") {
     return "Tavuno's registration service is currently unavailable. Please try again later. Your details have not been submitted.";
@@ -205,9 +196,7 @@ function getSignupError(err: unknown) {
 
 function ClassicSignup({ onBack }: { onBack: () => void }) {
   const [step, setStep] = useState<Step>(1);
-  const [form, setForm] = useState<ClassicFormData>(
-    INITIAL_CLASSIC_FORM,
-  );
+  const [form, setForm] = useState<ClassicFormData>(INITIAL_CLASSIC_FORM);
   const [slugEdited, setSlugEdited] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -234,9 +223,7 @@ function ClassicSignup({ onBack }: { onBack: () => void }) {
     setForm((current) => ({
       ...current,
       organizationName: value,
-      tenantSlug: slugEdited
-        ? current.tenantSlug
-        : createSlug(value),
+      tenantSlug: slugEdited ? current.tenantSlug : createSlug(value),
     }));
 
     setError("");
@@ -336,9 +323,7 @@ function ClassicSignup({ onBack }: { onBack: () => void }) {
     >
       <div className={styles.signupProgress}>
         <div className={styles.progressTopline}>
-          <span className={styles.progressCaption}>
-            CLASSIC REGISTRATION
-          </span>
+          <span className={styles.progressCaption}>CLASSIC REGISTRATION</span>
           <span className={styles.progressPercentage}>
             {Math.round(progress)}% complete
           </span>
@@ -373,9 +358,7 @@ function ClassicSignup({ onBack }: { onBack: () => void }) {
                 <span className={styles.progressStepNumber}>
                   {complete ? "✓" : `0${number}`}
                 </span>
-                <span className={styles.progressStepText}>
-                  {label}
-                </span>
+                <span className={styles.progressStepText}>{label}</span>
               </div>
             );
           })}
@@ -385,13 +368,11 @@ function ClassicSignup({ onBack }: { onBack: () => void }) {
       {step === 1 && (
         <section className={styles.stepPanel}>
           <div className={styles.stepIntro}>
-            <span className={styles.stepEyebrow}>
-              01 / YOUR WORKSPACE
-            </span>
+            <span className={styles.stepEyebrow}>01 / YOUR WORKSPACE</span>
             <h2>Let's start with your business.</h2>
             <p>
-              Give your Tavuno workspace a name. It can be your shop,
-              company, brand or business name.
+              Give your Tavuno workspace a name. It can be your shop, company,
+              brand or business name.
             </p>
           </div>
 
@@ -407,17 +388,13 @@ function ClassicSignup({ onBack }: { onBack: () => void }) {
               minLength={2}
               maxLength={120}
               value={form.organizationName}
-              onChange={(event) =>
-                updateOrganizationName(event.target.value)
-              }
+              onChange={(event) => updateOrganizationName(event.target.value)}
               required
             />
           </div>
 
           <div className={styles.fieldGroup}>
-            <label htmlFor="classicTenantSlug">
-              Workspace address
-            </label>
+            <label htmlFor="classicTenantSlug">Workspace address</label>
             <div className={styles.slugField}>
               <input
                 id="classicTenantSlug"
@@ -425,10 +402,7 @@ function ClassicSignup({ onBack }: { onBack: () => void }) {
                 value={form.tenantSlug}
                 onChange={(event) => {
                   setSlugEdited(true);
-                  updateField(
-                    "tenantSlug",
-                    createSlug(event.target.value),
-                  );
+                  updateField("tenantSlug", createSlug(event.target.value));
                 }}
                 required
               />
@@ -442,9 +416,7 @@ function ClassicSignup({ onBack }: { onBack: () => void }) {
           <div className={styles.workspacePreview}>
             <span className={styles.previewIcon}>T.</span>
             <span>
-              <strong>
-                {form.organizationName || "Your business"}
-              </strong>
+              <strong>{form.organizationName || "Your business"}</strong>
               <small>
                 {form.tenantSlug
                   ? `${form.tenantSlug}.tavuno`
@@ -459,13 +431,11 @@ function ClassicSignup({ onBack }: { onBack: () => void }) {
       {step === 2 && (
         <section className={styles.stepPanel}>
           <div className={styles.stepIntro}>
-            <span className={styles.stepEyebrow}>
-              02 / YOUR ACCOUNT
-            </span>
+            <span className={styles.stepEyebrow}>02 / YOUR ACCOUNT</span>
             <h2>Create your account.</h2>
             <p>
-              Use an email address you can access and create a secure
-              password for your Tavuno account.
+              Use an email address you can access and create a secure password
+              for your Tavuno account.
             </p>
           </div>
 
@@ -478,9 +448,7 @@ function ClassicSignup({ onBack }: { onBack: () => void }) {
               autoComplete="email"
               placeholder="you@example.com"
               value={form.email}
-              onChange={(event) =>
-                updateField("email", event.target.value)
-              }
+              onChange={(event) => updateField("email", event.target.value)}
               required
             />
           </div>
@@ -504,9 +472,7 @@ function ClassicSignup({ onBack }: { onBack: () => void }) {
               <button
                 type="button"
                 className={styles.passwordToggle}
-                onClick={() =>
-                  setShowPassword((current) => !current)
-                }
+                onClick={() => setShowPassword((current) => !current)}
               >
                 {showPassword ? "Hide" : "Show"}
               </button>
@@ -514,9 +480,7 @@ function ClassicSignup({ onBack }: { onBack: () => void }) {
           </div>
 
           <div className={styles.fieldGroup}>
-            <label htmlFor="classicConfirmPassword">
-              Confirm password
-            </label>
+            <label htmlFor="classicConfirmPassword">Confirm password</label>
             <div className={styles.passwordWrap}>
               <input
                 id="classicConfirmPassword"
@@ -532,9 +496,7 @@ function ClassicSignup({ onBack }: { onBack: () => void }) {
               <button
                 type="button"
                 className={styles.passwordToggle}
-                onClick={() =>
-                  setShowConfirmPassword((current) => !current)
-                }
+                onClick={() => setShowConfirmPassword((current) => !current)}
               >
                 {showConfirmPassword ? "Hide" : "Show"}
               </button>
@@ -560,13 +522,9 @@ function ClassicSignup({ onBack }: { onBack: () => void }) {
       {step === 3 && (
         <section className={styles.stepPanel}>
           <div className={styles.stepIntro}>
-            <span className={styles.stepEyebrow}>
-              03 / REVIEW
-            </span>
+            <span className={styles.stepEyebrow}>03 / REVIEW</span>
             <h2>Your workspace is taking shape.</h2>
-            <p>
-              Review your information before sending your registration.
-            </p>
+            <p>Review your information before sending your registration.</p>
           </div>
 
           <div className={styles.reviewCard}>
@@ -588,9 +546,8 @@ function ClassicSignup({ onBack }: { onBack: () => void }) {
               required
             />
             <span>
-              I agree to Tavuno's{" "}
-              <Link href="/terms">Terms of Service</Link> and{" "}
-              <Link href="/privacy">Privacy Policy</Link>.
+              I agree to Tavuno's <Link href="/terms">Terms of Service</Link>{" "}
+              and <Link href="/privacy">Privacy Policy</Link>.
             </span>
           </label>
         </section>
@@ -610,11 +567,7 @@ function ClassicSignup({ onBack }: { onBack: () => void }) {
 
       <div className={styles.stepActions}>
         {step === 1 ? (
-          <button
-            type="button"
-            className={styles.backButton}
-            onClick={onBack}
-          >
+          <button type="button" className={styles.backButton} onClick={onBack}>
             ← Signup options
           </button>
         ) : (
@@ -666,8 +619,7 @@ export default function SignupForm() {
   const [classicMode, setClassicMode] = useState(false);
 
   const [form, setForm] = useState<FormData>(INITIAL_FORM);
-  const [providerProfile, setProviderProfile] =
-    useState<ProviderProfile>({});
+  const [providerProfile, setProviderProfile] = useState<ProviderProfile>({});
   const [slugEdited, setSlugEdited] = useState(false);
 
   const [showPassword, setShowPassword] = useState(false);
@@ -689,10 +641,7 @@ export default function SignupForm() {
     [form, providerProfile],
   );
 
-  function updateField<K extends keyof FormData>(
-    field: K,
-    value: FormData[K],
-  ) {
+  function updateField<K extends keyof FormData>(field: K, value: FormData[K]) {
     setForm((current) => ({
       ...current,
       [field]: value,
@@ -705,9 +654,7 @@ export default function SignupForm() {
     setForm((current) => ({
       ...current,
       organizationName: value,
-      tenantSlug: slugEdited
-        ? current.tenantSlug
-        : createSlug(value),
+      tenantSlug: slugEdited ? current.tenantSlug : createSlug(value),
     }));
 
     setError("");
@@ -755,10 +702,7 @@ export default function SignupForm() {
         return false;
       }
 
-      if (
-        !isProviderSignup &&
-        form.password !== form.confirmPassword
-      ) {
+      if (!isProviderSignup && form.password !== form.confirmPassword) {
         setError("Your passwords do not match.");
         return false;
       }
@@ -856,8 +800,7 @@ export default function SignupForm() {
           lastName: received.lastName || current.lastName,
           email: received.email || current.email,
           phoneNumber: received.phoneNumber || current.phoneNumber,
-          organizationName:
-            received.businessName || current.organizationName,
+          organizationName: received.businessName || current.organizationName,
           tenantSlug:
             current.tenantSlug || createSlug(received.businessName || ""),
         }));
@@ -911,10 +854,7 @@ export default function SignupForm() {
     };
 
     try {
-      const result = await postJson(
-        API_ENDPOINTS.signup,
-        signupPayload,
-      );
+      const result = await postJson(API_ENDPOINTS.signup, signupPayload);
 
       setNotice(
         result?.message ||
@@ -949,13 +889,11 @@ export default function SignupForm() {
       {!method && (
         <section className={styles.stepPanel}>
           <div className={styles.stepIntro}>
-            <span className={styles.stepEyebrow}>
-              WELCOME TO TAVUNO
-            </span>
+            <span className={styles.stepEyebrow}>WELCOME TO TAVUNO</span>
             <h2>Your business. One connected space.</h2>
             <p>
-              Create your workspace using an existing account or
-              register manually. No complicated paperwork required.
+              Create your workspace using an existing account or register
+              manually. No complicated paperwork required.
             </p>
           </div>
 
@@ -968,9 +906,7 @@ export default function SignupForm() {
                 disabled={connecting}
                 onClick={() => connectProvider(item.id)}
               >
-                <span className={styles.integrationArrow}>
-                  {item.mark}
-                </span>
+                <span className={styles.integrationArrow}>{item.mark}</span>
 
                 <span className={styles.integrationCopy}>
                   <strong>{item.title}</strong>
@@ -987,8 +923,8 @@ export default function SignupForm() {
 
           <div className={styles.integrationDisclaimer}>
             <span className={styles.secureDot} />
-            Government and third-party connections are optional. You
-            can create a Tavuno account without them.
+            Government and third-party connections are optional. You can create
+            a Tavuno account without them.
           </div>
 
           <div className={styles.stepActions}>
@@ -1010,9 +946,7 @@ export default function SignupForm() {
           </button>
 
           {connecting && (
-            <p className={styles.formNotice}>
-              Checking connection...
-            </p>
+            <p className={styles.formNotice}>Checking connection...</p>
           )}
 
           {error && (
@@ -1087,13 +1021,11 @@ export default function SignupForm() {
           {step === 1 && (
             <section className={styles.stepPanel} data-step="1">
               <div className={styles.stepIntro}>
-                <span className={styles.stepEyebrow}>
-                  01 / YOUR DETAILS
-                </span>
+                <span className={styles.stepEyebrow}>01 / YOUR DETAILS</span>
                 <h2>Let's get to know you.</h2>
                 <p>
-                  Just the essentials. Tavuno will reuse verified
-                  information from connected accounts.
+                  Just the essentials. Tavuno will reuse verified information
+                  from connected accounts.
                 </p>
               </div>
 
@@ -1105,9 +1037,7 @@ export default function SignupForm() {
                   autoComplete="given-name"
                   value={profile.firstName || ""}
                   readOnly={!!providerProfile.firstName}
-                  onChange={(e) =>
-                    updateField("firstName", e.target.value)
-                  }
+                  onChange={(e) => updateField("firstName", e.target.value)}
                   required
                 />
               </div>
@@ -1120,9 +1050,7 @@ export default function SignupForm() {
                   autoComplete="family-name"
                   value={profile.lastName || ""}
                   readOnly={!!providerProfile.lastName}
-                  onChange={(e) =>
-                    updateField("lastName", e.target.value)
-                  }
+                  onChange={(e) => updateField("lastName", e.target.value)}
                   required
                 />
               </div>
@@ -1136,9 +1064,7 @@ export default function SignupForm() {
                   autoComplete="email"
                   value={profile.email || ""}
                   readOnly={!!providerProfile.email}
-                  onChange={(e) =>
-                    updateField("email", e.target.value)
-                  }
+                  onChange={(e) => updateField("email", e.target.value)}
                   required
                 />
               </div>
@@ -1152,9 +1078,7 @@ export default function SignupForm() {
                   placeholder="+254 7XX XXX XXX"
                   autoComplete="tel"
                   value={profile.phoneNumber || ""}
-                  onChange={(e) =>
-                    updateField("phoneNumber", e.target.value)
-                  }
+                  onChange={(e) => updateField("phoneNumber", e.target.value)}
                   required
                 />
               </div>
@@ -1180,9 +1104,7 @@ export default function SignupForm() {
                       <button
                         type="button"
                         className={styles.passwordToggle}
-                        onClick={() =>
-                          setShowPassword((current) => !current)
-                        }
+                        onClick={() => setShowPassword((current) => !current)}
                       >
                         {showPassword ? "Hide" : "Show"}
                       </button>
@@ -1190,15 +1112,11 @@ export default function SignupForm() {
                   </div>
 
                   <div className={styles.fieldGroup}>
-                    <label htmlFor="confirmPassword">
-                      Confirm password
-                    </label>
+                    <label htmlFor="confirmPassword">Confirm password</label>
                     <div className={styles.passwordWrap}>
                       <input
                         id="confirmPassword"
-                        type={
-                          showConfirmPassword ? "text" : "password"
-                        }
+                        type={showConfirmPassword ? "text" : "password"}
                         className={styles.input}
                         autoComplete="new-password"
                         value={form.confirmPassword}
@@ -1231,8 +1149,8 @@ export default function SignupForm() {
                 />
                 <span>
                   I agree to Tavuno's{" "}
-                  <Link href="/terms">Terms of Service</Link>{" "}
-                  and <Link href="/privacy">Privacy Policy</Link>.
+                  <Link href="/terms">Terms of Service</Link> and{" "}
+                  <Link href="/privacy">Privacy Policy</Link>.
                 </span>
               </label>
             </section>
@@ -1241,9 +1159,7 @@ export default function SignupForm() {
           {step === 2 && (
             <section className={styles.stepPanel} data-step="2">
               <div className={styles.stepIntro}>
-                <span className={styles.stepEyebrow}>
-                  02 / YOUR BUSINESS
-                </span>
+                <span className={styles.stepEyebrow}>02 / YOUR BUSINESS</span>
                 <h2>Tell us about your business.</h2>
                 <p>
                   Whether you're just starting out or already established,
@@ -1263,9 +1179,7 @@ export default function SignupForm() {
                   minLength={2}
                   maxLength={120}
                   value={profile.organizationName || ""}
-                  onChange={(e) =>
-                    handleOrganizationChange(e.target.value)
-                  }
+                  onChange={(e) => handleOrganizationChange(e.target.value)}
                   required
                 />
               </div>
@@ -1279,10 +1193,7 @@ export default function SignupForm() {
                     value={form.tenantSlug}
                     onChange={(e) => {
                       setSlugEdited(true);
-                      updateField(
-                        "tenantSlug",
-                        createSlug(e.target.value),
-                      );
+                      updateField("tenantSlug", createSlug(e.target.value));
                     }}
                     required
                   />
@@ -1299,9 +1210,7 @@ export default function SignupForm() {
                   id="businessStage"
                   className={styles.input}
                   value={form.businessStage}
-                  onChange={(e) =>
-                    updateField("businessStage", e.target.value)
-                  }
+                  onChange={(e) => updateField("businessStage", e.target.value)}
                   required
                 >
                   <option value="">Choose your stage</option>
@@ -1361,8 +1270,8 @@ export default function SignupForm() {
                   <option value="other">Other / not sure</option>
                 </select>
                 <span className={styles.fieldHint}>
-                  This is for understanding your business, not a
-                  requirement to join Tavuno.
+                  This is for understanding your business, not a requirement to
+                  join Tavuno.
                 </span>
               </div>
 
@@ -1372,9 +1281,7 @@ export default function SignupForm() {
                   id="countryCode"
                   className={styles.input}
                   value={form.countryCode}
-                  onChange={(e) =>
-                    updateField("countryCode", e.target.value)
-                  }
+                  onChange={(e) => updateField("countryCode", e.target.value)}
                 >
                   <option value="KE">Kenya</option>
                   <option value="UG">Uganda</option>
@@ -1387,9 +1294,7 @@ export default function SignupForm() {
               <div className={styles.workspacePreview}>
                 <span className={styles.previewIcon}>T.</span>
                 <span>
-                  <strong>
-                    {profile.organizationName || "Your business"}
-                  </strong>
+                  <strong>{profile.organizationName || "Your business"}</strong>
                   <small>
                     {form.tenantSlug
                       ? `${form.tenantSlug}.tavuno`
@@ -1404,13 +1309,11 @@ export default function SignupForm() {
           {step === 3 && (
             <section className={styles.stepPanel} data-step="3">
               <div className={styles.stepIntro}>
-                <span className={styles.stepEyebrow}>
-                  03 / YOUR TAVUNO
-                </span>
+                <span className={styles.stepEyebrow}>03 / YOUR TAVUNO</span>
                 <h2>Your business, moving forward.</h2>
                 <p>
-                  Your workspace is almost ready. You can explore
-                  additional business services when they become available.
+                  Your workspace is almost ready. You can explore additional
+                  business services when they become available.
                 </p>
               </div>
 
@@ -1437,9 +1340,7 @@ export default function SignupForm() {
                       TAX INVOICING
                     </span>
                     <h3>KRA eTIMS</h3>
-                    <p>
-                      Prepare for electronic invoicing and tax workflows.
-                    </p>
+                    <p>Prepare for electronic invoicing and tax workflows.</p>
                     <span className={styles.integrationStatus}>
                       Coming soon
                     </span>
@@ -1456,8 +1357,8 @@ export default function SignupForm() {
                     </span>
                     <h3>eCitizen</h3>
                     <p>
-                      Keep essential government services closer to your
-                      business operations.
+                      Keep essential government services closer to your business
+                      operations.
                     </p>
                     <span className={styles.integrationStatus}>
                       Coming soon
@@ -1467,8 +1368,8 @@ export default function SignupForm() {
               </div>
 
               <p className={styles.integrationDisclaimer}>
-                These connections are optional and are not active yet.
-                You can create your Tavuno account without them.
+                These connections are optional and are not active yet. You can
+                create your Tavuno account without them.
               </p>
             </section>
           )}

@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
 import SignupForm from "./signup-form";
@@ -37,11 +36,7 @@ export default function SignupPage() {
       {/* BRAND EXPERIENCE */}
       <aside className={styles.brandPanel}>
         <div className={styles.brandContent}>
-          <Link
-            href="/"
-            className={styles.wordmark}
-            aria-label="Tavuno home"
-          >
+          <Link href="/" className={styles.wordmark} aria-label="Tavuno home">
             Tavuno<span>.</span>
           </Link>
 
@@ -56,18 +51,15 @@ export default function SignupPage() {
             </h1>
 
             <p className={styles.brandDescription}>
-              From your first sale to your next big milestone, Tavuno
-              brings the tools, visibility and connected services your
-              business needs to move forward.
+              From your first sale to your next big milestone, Tavuno brings the
+              tools, visibility and connected services your business needs to
+              move forward.
             </p>
           </div>
 
           <div className={styles.featureList}>
             {FEATURES.map((feature) => (
-              <div
-                key={feature.number}
-                className={styles.featureItem}
-              >
+              <div key={feature.number} className={styles.featureItem}>
                 <span>{feature.number}</span>
 
                 <div>
@@ -132,13 +124,11 @@ export default function SignupPage() {
               YOUR NEXT CHAPTER STARTS HERE
             </span>
 
-            <h2 className={styles.formTitle}>
-              Build your business workspace.
-            </h2>
+            <h2 className={styles.formTitle}>Build your business workspace.</h2>
 
             <p className={styles.formDescription}>
-              A few essentials to get started. No complicated paperwork.
-              Just a better way to move your business forward.
+              A few essentials to get started. No complicated paperwork. Just a
+              better way to move your business forward.
             </p>
           </div>
 
@@ -147,9 +137,7 @@ export default function SignupPage() {
           <div className={styles.formReassurance}>
             <span className={styles.reassuranceMark}>✓</span>
 
-            <p>
-              Start where you are. Grow at your own pace.
-            </p>
+            <p>Start where you are. Grow at your own pace.</p>
           </div>
         </div>
 
